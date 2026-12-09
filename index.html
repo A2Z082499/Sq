@@ -13,7 +13,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 button{font:inherit;color:inherit;cursor:pointer}
-.crumb{position:relative;padding:12px clamp(14px,2.2vw,34px);background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:49px}.crumb b{color:var(--text)}.admin-link{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;white-space:nowrap}.admin-link:hover{filter:brightness(1.12)}@media(max-width:520px){.crumb{padding-right:12px}.admin-link{position:static;transform:none;margin-left:auto;padding:7px 11px;font-size:12px}}
+.crumb{padding:12px clamp(14px,2.2vw,34px);background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;align-items:center;gap:14px;min-height:49px}.crumb b{color:var(--text)}.admin-link{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;white-space:nowrap;box-shadow:0 5px 18px rgba(0,0,0,.3)}.admin-link:hover{filter:brightness(1.12)}@media(max-width:520px){.admin-link{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:9px 14px;font-size:12px}}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2vw,28px);width:100%;max-width:none;margin:0;padding:24px clamp(14px,2.2vw,34px)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}.right{order:-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
@@ -107,9 +107,15 @@ const S={date:TODAY,mode:"hourly",type:null,sel:[],slide:0,tab:"book",court:1};
 const sid=(d,h)=>d+"_"+h;
 async function loadSlots(){
   if(!live)return render();
-  const{data,error}=await sb.from("slots").select("date,hour,status").eq("court_id",S.court).gte("date",TODAY);
-  if(error)return toast("Could not load availability");
-  slots={};data.forEach(r=>slots[sid(r.date,r.hour)]={status:r.status});render();
+  const [slotRes,nameRes]=await Promise.all([
+    sb.from("slots").select("date,hour,status,booking_id").eq("court_id",S.court).eq("date",S.date),
+    sb.rpc("public_confirmed_names",{p_court:S.court,p_date:S.date})
+  ]);
+  if(slotRes.error)return toast("Could not load availability");
+  if(nameRes.error)return toast("Could not load confirmed booking names");
+  const names={};(nameRes.data||[]).forEach(r=>names[r.hour]=r.client_name);
+  slots={};(slotRes.data||[]).forEach(r=>slots[sid(r.date,r.hour)]={status:r.status,name:names[r.hour]||"",booking_id:r.booking_id});
+  render();
 }
 function listen(){if(live)sb.channel("slots-live").on("postgres_changes",{event:"*",schema:"public",table:"slots"},loadSlots).subscribe()}
 
@@ -152,13 +158,14 @@ function gridHTML(admin){
         const picked=S.sel.some(s=>s.d===d&&s.h===x)&&(admin||S.type===c[1]||S.type==="promo"||S.type==="night");
         let cls="",txt="",dis="";
         if(admin){
-          const sl=slots[sid(d,x)],bk=sl&&sl.bid&&bookings[sl.bid];
-          cls=st==="free"?"":st;txt=st==="free"?"Open":st==="blocked"?"Blocked":(bk?esc(bk.name):st);
+          const sl=slots[sid(d,x)];
+          cls=st==="free"?"":st;txt=st==="free"?"Open":st==="blocked"?"Blocked":(sl&&sl.name?esc(sl.name):st);
           if(st==="past")dis="disabled";
           h+=`<td><button class="c ${cls}" data-a="${x}" ${dis}>${txt}</button></td>`;
         }else{
           cls=picked?"sel":st==="free"?"":st;
-          txt=picked?"Selected":st==="free"?peso(RATE[c[1]]):st==="past"?"—":st==="blocked"?"Unavailable":st==="pending"?"Pending":"Booked";
+          const sl=slots[sid(d,x)];
+          txt=picked?"Selected":st==="free"?peso(RATE[c[1]]):st==="past"?"—":st==="blocked"?"Unavailable":(sl&&sl.name?esc(sl.name):"Booked");
           if(st!=="free"&&!picked)dis="disabled";
           h+=`<td><button class="c ${cls}" data-h="${x}" data-t="${c[1]}" ${dis}>${txt}</button></td>`;
         }
@@ -201,7 +208,7 @@ function infoPanel(){
 }
 function customer(){
   const amen=AMEN.map(a=>`<div><div class="ph">${PH}</div><small>${a}</small></div>`).join("");
-  return`<div class="crumb"><span>Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></span><a class="admin-link" href="admin.html">Admin Login</a></div>
+  return`<div class="crumb"><span>Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></span></div>
   <div class="layout"><div class="left">
     <div class="card"><div class="car"><div class="ph">${PH}${SLIDES[S.slide]} placeholder<br><small>Replace with your photo</small></div>
       <span class="badge">⚡ Play • Relax • Celebrate</span><button class="arr" style="left:10px" data-s="-1">‹</button><button class="arr" style="right:10px" data-s="1">›</button><span class="cnt">${S.slide+1} / ${SLIDES.length}</span></div>
@@ -214,7 +221,7 @@ function customer(){
   <div class="right"><div class="tabs"><button class="${S.tab==="book"?"on":""}" data-tab="book">Book</button><button class="${S.tab==="info"?"on":""}" data-tab="info">Rates</button></div>
     <div class="banner"><b>✨ Promos available</b>3-hour promo for ${peso(2500)} and overnight stay for ${peso(8000)}.</div>
     ${S.tab==="book"?bookPanel():infoPanel()}${live?"":'<p class="addr">Demo mode: bookings are not shared yet.</p>'}</div></div>
-  <footer>Your Private Place to Play and Celebrate!</footer>`;
+  <footer>Your Private Place to Play and Celebrate!</footer><a class="admin-link" href="admin.html">Admin Login</a>`;
 }
 
 /* ---------- render + events ---------- */
@@ -226,8 +233,8 @@ function render(){
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 function reset(){S.sel=[];S.type=null}
 function bind(){
-  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const n=addD(S.date,+b.dataset.d);if(n>=TODAY){S.date=n;reset();render()}});
-  const dp=$("#dp");if(dp)dp.onchange=()=>{if(dp.value){S.date=dp.value;reset();render()}};
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const n=addD(S.date,+b.dataset.d);if(n>=TODAY){S.date=n;reset();loadSlots()}});
+  const dp=$("#dp");if(dp)dp.onchange=()=>{if(dp.value){S.date=dp.value;reset();loadSlots()}};
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.slide=(S.slide+ +b.dataset.s+SLIDES.length)%SLIDES.length;render()});
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
   document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;reset();render()});
