@@ -116,9 +116,21 @@ async function login(e){
 }
 async function logout(){await sb.auth.signOut();A.state="login";render()}
 async function decide(id,status){
-  const r=await sb.from("bookings").update({status}).eq("id",id);if(r.error)return toast(r.error.message);
-  const r2=status==="approved"?await sb.from("slots").update({status:"booked"}).eq("booking_id",id):await sb.from("slots").delete().eq("booking_id",id);
-  if(r2.error)toast(r2.error.message);load();
+  if(status==="approved"){
+    const{error}=await sb.rpc("approve_booking",{p_booking:id});
+    if(error){
+      if(/slot_taken|already booked|unique/i.test(error.message||""))return toast("This time was already confirmed for another client. Choose another request.");
+      return toast(error.message);
+    }
+  }else{
+    const r=await sb.from("bookings").update({status}).eq("id",id);
+    if(r.error)return toast(r.error.message);
+    if(status==="cancelled"){
+      const r2=await sb.from("slots").delete().eq("booking_id",id);
+      if(r2.error)return toast(r2.error.message);
+    }
+  }
+  load();
 }
 async function toggle(h){
   const cur=A.sl.find(x=>x.hour===h);
@@ -140,7 +152,7 @@ function requestsHTML(){
   const cards=shown.map(b=>`<div class="card bk"><div class="h"><b>Court ${b.court_id} · ${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></b><span class="st ${st(b)}">${b.status}</span></div>
    <div style="margin:6px 0;font-size:14px">${esc(b.label)}<br>${nice(b.date)} · ${esc(b.time_text)} · <b>${peso(b.total)}</b>${b.notes?"<br><i>"+esc(b.notes)+"</i>":""}</div>
    <div class="row">${b.status==="pending"?`<button class="btn sm" data-ap="${b.id}">Approve</button><button class="btn red sm" data-st="declined" data-id="${b.id}">Decline</button>`:""}${b.status==="approved"?`<button class="btn red sm" data-st="cancelled" data-id="${b.id}">Cancel booking</button>`:""}</div></div>`).join("")||'<p class="addr">No bookings here yet.</p>';
-  return`<div class="stats"><div class="card"><b>${cnt("pending")}</b>Pending</div><div class="card"><b>${cnt("approved")}</b>Approved</div><div class="card"><b>${peso(rev)}</b>Approved revenue</div></div>
+  return`<div class="banner"><b>Payment-first confirmation</b>Multiple clients may request the same time while pending. Confirm the client whose payment you received first. Once approved, that court time is reserved; overlapping requests cannot also be approved.</div><div class="stats"><div class="card"><b>${cnt("pending")}</b>Pending</div><div class="card"><b>${cnt("approved")}</b>Approved</div><div class="card"><b>${peso(rev)}</b>Approved revenue</div></div>
   <div class="modes">${["pending","approved","closed","all"].map(f=>`<button class="mode ${A.filter===f?"on":""}" data-f="${f}">${f}</button>`).join("")}</div>${cards}`;
 }
 function schedHTML(){
