@@ -68,7 +68,7 @@ tr.sec td{background:var(--cell);font-weight:700;padding:8px 12px;color:var(--te
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;font-size:14px}
 .hide{display:none!important}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}footer a{color:inherit}
-.adm{width:100%;max-width:none;margin:0;padding:24px clamp(14px,2.2vw,34px)}
+.adm{width:100%;max-width:none;margin:0;padding:24px clamp(14px,2.2vw,34px)}.login-stage{min-height:calc(100vh - 46px);display:grid;place-items:center;padding:24px}.login-card{width:min(100%,380px)}
 .bk{padding:14px;margin-bottom:10px}.bk .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .st{font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase}
 .st.pending{background:var(--pend)}.st.approved{background:var(--ok)}.st.closed{background:var(--blk)}
@@ -140,10 +140,10 @@ async function toggle(h){
 }
 
 function barHTML(){return`<div class="admbar"><b>Admin · Private San Roque Pickleball</b><span>${A.state==="ok"?'<a href="#" id="out">Sign out</a> · ':""}<a href="index.html">Customer page</a></span></div>`}
-function loginHTML(){return`<div class="adm" style="max-width:380px"><form class="card pad" id="lf"><h2 style="margin-top:0">Admin login</h2>
+function loginHTML(){return`<main class="login-stage"><form class="card pad login-card" id="lf"><h2 style="margin-top:0">Admin login</h2>
   <div><label style="display:block;font-weight:700;font-size:13px;margin:10px 0 5px">Email</label><input id="em" type="email" required autocomplete="username" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)">
   <label style="display:block;font-weight:700;font-size:13px;margin:10px 0 5px">Password</label><input id="pw" type="password" required autocomplete="current-password" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)"></div>
-  ${A.err?`<p style="color:#c33;font-size:14px">${esc(A.err)}</p>`:""}<button class="btn" style="margin-top:14px;width:100%">Sign in</button></form></div>`}
+  ${A.err?`<p style="color:#c33;font-size:14px">${esc(A.err)}</p>`:""}<button class="btn" style="margin-top:14px;width:100%">Sign in</button></form></main>`}
 function requestsHTML(){
   const st=b=>CLOSED.includes(b.status)?"closed":b.status;
   const cnt=s=>A.bk.filter(b=>b.status===s).length;
