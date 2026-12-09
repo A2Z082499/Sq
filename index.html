@@ -13,7 +13,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 button{font:inherit;color:inherit;cursor:pointer}
-.crumb{padding:12px clamp(14px,2.2vw,34px);background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:14px}.crumb b{color:var(--text)}.admin-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;white-space:nowrap}.admin-link:hover{filter:brightness(1.12)}
+.crumb{position:relative;padding:12px clamp(14px,2.2vw,34px);background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:49px}.crumb b{color:var(--text)}.admin-link{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;white-space:nowrap}.admin-link:hover{filter:brightness(1.12)}@media(max-width:520px){.crumb{padding-right:12px}.admin-link{position:static;transform:none;margin-left:auto;padding:7px 11px;font-size:12px}}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2vw,28px);width:100%;max-width:none;margin:0;padding:24px clamp(14px,2.2vw,34px)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}.right{order:-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
@@ -265,7 +265,6 @@ function checkout(){
     const name=$("#nm").value.trim(),phone=$("#ph").value.trim();
     if(name.length<2||phone.replace(/\D/g,"").length<10)return toast("Enter your name and a valid mobile number");
     const ids=S.sel.map(s=>sid(s.d,s.h));
-    if(ids.some(k=>slots[k]))return toast("Sorry, someone just took that slot"),m.innerHTML="",render();
     let id="b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
     const bk={name,phone,notes:$("#nt").value.trim(),label:"Court "+S.court+" · "+label(),date:S.date,time:timeText(),total:total(),slotIds:ids,created:Date.now()};
     $("#ok").disabled=true;
@@ -273,11 +272,11 @@ function checkout(){
       if(live){
         const{data,error}=await sb.rpc("create_booking",{p_court:S.court,p_name:name,p_phone:phone,p_notes:bk.notes,p_label:bk.label,p_date:bk.date,p_time:bk.time,p_total:bk.total,p_slots:S.sel.map(s=>({d:s.d,h:s.h}))});
         if(error)throw error;id=data;
-      }else ids.forEach(k=>slots[k]={status:"pending"});
+      }
       m.innerHTML=`<div class="modal"><div class="card" style="text-align:center"><div style="font-size:46px">🎉</div><h2>Request received!</h2><p class="addr">Reference <b>${id.slice(-6).toUpperCase()}</b><br>${label()} on ${nice(bk.date)}, ${esc(bk.time)}. Total ${peso(bk.total)}.<br>The host will contact you at ${esc(phone)} to confirm and arrange payment.</p><button class="btn" id="d">Done</button></div></div>`;
       $("#d").onclick=()=>{m.innerHTML="";reset();render()};
       render();
-    }catch(e){$("#ok").disabled=false;if(/slot_taken/.test(e.message||"")){toast("Sorry, someone just took that slot");m.innerHTML="";reset();loadSlots()}else toast("Could not send. Please try again.")}
+    }catch(e){$("#ok").disabled=false;toast("Could not send. Please try again.")}
   };
 }
 
