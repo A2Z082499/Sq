@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Admin · Private San Roque Pickleball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{--navy:#11297B;--lime:#c8e61f;--bg:#f6f7fb;--card:#fff;--text:#16224f;--mute:#667094;--line:#e1e5f0;--cell:#eef0f6;--sel:#11297B;--bk:#d9dce6;--pend:#fdf0b8;--blk:#f9d2d2;--ok:#d4f3e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1233;--card:#131c47;--text:#eef1ff;--mute:#9aa5d6;--line:#26326b;--cell:#1c2760;--sel:#c8e61f;--bk:#2c3670;--pend:#5a4f1a;--blk:#5a2530;--ok:#1d5a45}}
+:root[data-theme="dark"]{--bg:#0b1233;--card:#131c47;--text:#eef1ff;--mute:#9aa5d6;--line:#26326b;--cell:#1c2760;--sel:#c8e61f;--bk:#2c3670;--pend:#5a4f1a;--blk:#5a2530;--ok:#1d5a45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+.crumb{padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.crumb b{color:var(--text)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;max-width:1200px;margin:0 auto;padding:24px 16px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.right{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ph{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(120,130,180,.08) 10px 20px),var(--cell);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:13px;text-align:center}
+.ph svg{width:34px;height:34px;opacity:.6}
+.car{position:relative;overflow:hidden;border-radius:14px 14px 0 0;aspect-ratio:16/9}
+.car .ph{height:100%;border:0}
+.cnt{position:absolute;left:12px;bottom:12px;background:rgba(10,40,40,.85);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.85);color:#111;width:34px;height:34px;border-radius:50%;font-size:18px}
+.badge{position:absolute;right:12px;top:12px;background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.pad{padding:18px}
+.ttl{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ttl h1{margin:0;font-size:22px}.ttl .pr{font-size:22px;font-weight:800;color:var(--navy);white-space:nowrap}
+@media(prefers-color-scheme:dark){.ttl .pr{color:var(--lime)}}
+.ttl .pr small{font-size:14px;color:var(--mute);font-weight:500}
+.addr{color:var(--mute);margin:8px 0 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px}
+.about h3{margin:0 0 8px;font-size:15px}.about p{margin:0 0 10px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--cell);border-radius:999px;padding:4px 11px;font-size:13px}
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.amen .ph{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line)}.amen small{display:block;text-align:center;font-weight:600;margin-top:4px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{background:none;border:0;padding:12px 4px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--navy);border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.tabs button.on{color:var(--lime);border-color:var(--lime)}}
+.banner{background:var(--cell);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}.banner b{display:block}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mode{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.mode.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.mode.on{background:var(--lime);color:#11297B;border-color:var(--lime)}}
+.dn{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.dn h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.today{background:var(--navy);color:#fff;font-size:11px;border-radius:999px;padding:3px 9px}
+.dn .row button,.dn input{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;height:36px;padding:0 12px}
+.grid{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);max-height:520px;overflow-y:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--cell);z-index:2;padding:10px 6px;text-align:center}th small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+th:first-child,td:first-child{text-align:left;padding-left:12px;width:38%}
+td{padding:5px;border-top:1px solid var(--line)}
+td.t{font-weight:600;font-size:12px;color:var(--mute)}
+tr.sec td{background:var(--cell);font-weight:700;padding:8px 12px;color:var(--text)}
+.c{width:100%;height:38px;border:0;border-radius:8px;background:var(--cell);font-size:12px;font-weight:700}
+.c.sel{background:var(--sel);color:#fff}@media(prefers-color-scheme:dark){.c.sel{color:#11297B}}
+.c.booked{background:var(--bk);cursor:not-allowed;color:var(--mute)}.c.pending{background:var(--pend);cursor:not-allowed}.c.blocked{background:var(--blk);color:#a33}
+.c.past{opacity:.4;cursor:not-allowed}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:12px;color:var(--mute)}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.btn{background:var(--lime);color:#11297B;border:0;border-radius:999px;padding:11px 22px;font-weight:800}.btn:disabled{opacity:.5}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}.btn.red{background:#e5484d;color:#fff}.btn.sm{padding:7px 14px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(5,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .card{max-width:420px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.modal label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+.modal input,.modal textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.sum{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.sum.t{font-size:20px;font-weight:800;border:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;font-size:14px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}footer a{color:inherit}
+.adm{max-width:900px;margin:0 auto;padding:20px 16px}
+.bk{padding:14px;margin-bottom:10px}.bk .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.st{font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase}
+.st.pending{background:var(--pend)}.st.approved{background:var(--ok)}.st.closed{background:var(--blk)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.stats .card{padding:12px}.stats b{font-size:24px;display:block}
+.admbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}.admbar a{color:var(--lime)}
+</style>
+</head><body>
+<div id="app"></div><div id="toastbox"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL="YOUR_SUPABASE_URL",SB_KEY="YOUR_SUPABASE_ANON_KEY";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const peso=n=>"₱"+Number(n).toLocaleString("en-PH");
+const hf=h=>(h%12||12)+":00 "+(h>=12?"PM":"AM");
+const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return x.toISOString().slice(0,10)};
+const addD=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const A={state:"loading",err:"",date:iso(new Date()),court:1,tab:"requests",filter:"pending",bk:[],sl:[]};
+const CLOSED=["declined","cancelled"];
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+
+async function boot(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){A.state="login";return render()}
+  const{data:ok}=await sb.rpc("is_admin");
+  if(!ok){A.state="denied";return render()}
+  A.state="ok";await load();
+  sb.channel("admin-live").on("postgres_changes",{event:"*",schema:"public",table:"bookings"},load)
+    .on("postgres_changes",{event:"*",schema:"public",table:"slots"},load).subscribe();
+}
+async function load(){
+  const[b,s]=await Promise.all([
+    sb.from("bookings").select("*").order("created_at",{ascending:false}),
+    sb.from("slots").select("*").eq("court_id",A.court).eq("date",A.date)]);
+  if(b.error||s.error)toast((b.error||s.error).message);
+  A.bk=b.data||[];A.sl=s.data||[];render();
+}
+async function login(e){
+  e.preventDefault();A.err="";
+  const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
+  if(error){A.err=error.message;return render()}
+  boot();
+}
+async function logout(){await sb.auth.signOut();A.state="login";render()}
+async function decide(id,status){
+  const r=await sb.from("bookings").update({status}).eq("id",id);if(r.error)return toast(r.error.message);
+  const r2=status==="approved"?await sb.from("slots").update({status:"booked"}).eq("booking_id",id):await sb.from("slots").delete().eq("booking_id",id);
+  if(r2.error)toast(r2.error.message);load();
+}
+async function toggle(h){
+  const cur=A.sl.find(x=>x.hour===h);
+  const r=cur?(cur.status==="blocked"?await sb.from("slots").delete().eq("court_id",A.court).eq("date",A.date).eq("hour",h).eq("status","blocked"):{}):
+    await sb.from("slots").insert({court_id:A.court,date:A.date,hour:h,status:"blocked"});
+  if(r.error)toast(r.error.message);load();
+}
+
+function barHTML(){return`<div class="admbar"><b>Admin · Private San Roque Pickleball</b><span>${A.state==="ok"?'<a href="#" id="out">Sign out</a> · ':""}<a href="index.html">Customer page</a></span></div>`}
+function loginHTML(){return`<div class="adm" style="max-width:380px"><form class="card pad" id="lf"><h2 style="margin-top:0">Admin login</h2>
+  <div class="modal" style="all:unset"><label style="display:block;font-weight:700;font-size:13px;margin:10px 0 5px">Email</label><input id="em" type="email" required autocomplete="username" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)">
+  <label style="display:block;font-weight:700;font-size:13px;margin:10px 0 5px">Password</label><input id="pw" type="password" required autocomplete="current-password" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)"></div>
+  ${A.err?`<p style="color:#c33;font-size:14px">${esc(A.err)}</p>`:""}<button class="btn" style="margin-top:14px;width:100%">Sign in</button></form></div>`}
+function requestsHTML(){
+  const st=b=>CLOSED.includes(b.status)?"closed":b.status;
+  const cnt=s=>A.bk.filter(b=>b.status===s).length;
+  const rev=A.bk.filter(b=>b.status==="approved").reduce((a,b)=>a+b.total,0);
+  const shown=A.bk.filter(b=>A.filter==="all"||st(b)===A.filter);
+  const cards=shown.map(b=>`<div class="card bk"><div class="h"><b>Court ${b.court_id} · ${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></b><span class="st ${st(b)}">${b.status}</span></div>
+   <div style="margin:6px 0;font-size:14px">${esc(b.label)}<br>${nice(b.date)} · ${esc(b.time_text)} · <b>${peso(b.total)}</b>${b.notes?"<br><i>"+esc(b.notes)+"</i>":""}</div>
+   <div class="row">${b.status==="pending"?`<button class="btn sm" data-ap="${b.id}">Approve</button><button class="btn red sm" data-st="declined" data-id="${b.id}">Decline</button>`:""}${b.status==="approved"?`<button class="btn red sm" data-st="cancelled" data-id="${b.id}">Cancel booking</button>`:""}</div></div>`).join("")||'<p class="addr">No bookings here yet.</p>';
+  return`<div class="stats"><div class="card"><b>${cnt("pending")}</b>Pending</div><div class="card"><b>${cnt("approved")}</b>Approved</div><div class="card"><b>${peso(rev)}</b>Approved revenue</div></div>
+  <div class="modes">${["pending","approved","closed","all"].map(f=>`<button class="mode ${A.filter===f?"on":""}" data-f="${f}">${f}</button>`).join("")}</div>${cards}`;
+}
+function schedHTML(){
+  const names={};A.bk.forEach(b=>names[b.id]=b.name);
+  let rows="";
+  for(let h=0;h<24;h++){
+    const s=A.sl.find(x=>x.hour===h);
+    const cls=!s?"":s.status==="booked"?"booked":s.status;
+    const txt=!s?"Open":s.status==="blocked"?"Blocked":esc(names[s.booking_id]||s.status);
+    const dis=s&&s.status!=="blocked"?"disabled":"";
+    rows+=`<tr><td class="t">${hf(h)} → ${hf((h+1)%24)}</td><td><button class="c ${cls}" data-h="${h}" ${dis}>${txt}</button></td></tr>`;
+  }
+  return`<div class="modes">${[1,2,3].map(c=>`<button class="mode ${A.court===c?"on":""}" data-c="${c}">Court ${c}</button>`).join("")}</div>
+  <p class="addr">Click an open hour to block it (maintenance, private use). Click a blocked hour to open it again. Booked and pending hours are managed in Requests.</p>
+  <div class="dn"><h2>📅 ${nice(A.date)}</h2><div class="row"><button data-d="-1">‹</button><input type="date" id="dp" value="${A.date}"><button data-d="1">›</button></div></div>
+  <div class="grid"><table><thead><tr><th>Time</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function render(){
+  const a=$("#app");
+  if(A.state==="loading"){a.innerHTML=barHTML()+'<div class="adm">Loading…</div>';return}
+  if(A.state==="login"){a.innerHTML=barHTML()+loginHTML();$("#lf").onsubmit=login;return}
+  if(A.state==="denied"){a.innerHTML=barHTML()+'<div class="adm card pad">This account is not an admin. Add it to the <code>admins</code> table in Supabase, then sign in again.<br><br><button class="btn sm" id="out2">Sign out</button></div>';$("#out2").onclick=logout;return}
+  a.innerHTML=barHTML()+`<div class="adm"><div class="tabs"><button class="${A.tab==="requests"?"on":""}" data-t="requests">Requests</button><button class="${A.tab==="sched"?"on":""}" data-t="sched">Schedule &amp; block times</button></div>${A.tab==="requests"?requestsHTML():schedHTML()}</div>`;
+  const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  $("#out").onclick=e=>{e.preventDefault();logout()};
+  on("[data-t]",b=>{A.tab=b.dataset.t;render()});
+  on("[data-f]",b=>{A.filter=b.dataset.f;render()});
+  on("[data-ap]",b=>decide(b.dataset.ap,"approved"));
+  on("[data-st]",b=>{if(confirm("Are you sure?"))decide(b.dataset.id,b.dataset.st)});
+  on("[data-c]",b=>{A.court=+b.dataset.c;load()});
+  on("[data-d]",b=>{A.date=addD(A.date,+b.dataset.d);load()});
+  on("[data-h]",b=>toggle(+b.dataset.h));
+  const dp=$("#dp");if(dp)dp.onchange=()=>{if(dp.value){A.date=dp.value;load()}};
+}
+render();boot();
+</script></body></html>
