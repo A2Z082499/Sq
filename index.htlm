@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private San Roque Pickleball</title>
+<meta name="claude:search" content="Booking site for Private San Roque Pickleball, a private pickleball court with pool, VIP karaoke room, grilling and villa. Split screen with photos on the left and a time-slot booking grid on the right, plus an admin page to approve bookings and block times. Similar to PickleHub court pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--navy:#11297B;--lime:#c8e61f;--bg:#f6f7fb;--card:#fff;--text:#16224f;--mute:#667094;--line:#e1e5f0;--cell:#eef0f6;--sel:#11297B;--bk:#d9dce6;--pend:#fdf0b8;--blk:#f9d2d2;--ok:#d4f3e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1233;--card:#131c47;--text:#eef1ff;--mute:#9aa5d6;--line:#26326b;--cell:#1c2760;--sel:#c8e61f;--bk:#2c3670;--pend:#5a4f1a;--blk:#5a2530;--ok:#1d5a45}}
+:root[data-theme="dark"]{--bg:#0b1233;--card:#131c47;--text:#eef1ff;--mute:#9aa5d6;--line:#26326b;--cell:#1c2760;--sel:#c8e61f;--bk:#2c3670;--pend:#5a4f1a;--blk:#5a2530;--ok:#1d5a45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+.crumb{padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.crumb b{color:var(--text)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;max-width:1200px;margin:0 auto;padding:24px 16px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.right{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ph{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(120,130,180,.08) 10px 20px),var(--cell);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:13px;text-align:center}
+.ph svg{width:34px;height:34px;opacity:.6}
+.car{position:relative;overflow:hidden;border-radius:14px 14px 0 0;aspect-ratio:16/9}
+.car .ph{height:100%;border:0}
+.cnt{position:absolute;left:12px;bottom:12px;background:rgba(10,40,40,.85);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.85);color:#111;width:34px;height:34px;border-radius:50%;font-size:18px}
+.badge{position:absolute;right:12px;top:12px;background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.pad{padding:18px}
+.ttl{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ttl h1{margin:0;font-size:22px}.ttl .pr{font-size:22px;font-weight:800;color:var(--navy);white-space:nowrap}
+@media(prefers-color-scheme:dark){.ttl .pr{color:var(--lime)}}
+.ttl .pr small{font-size:14px;color:var(--mute);font-weight:500}
+.addr{color:var(--mute);margin:8px 0 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px}
+.about h3{margin:0 0 8px;font-size:15px}.about p{margin:0 0 10px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--cell);border-radius:999px;padding:4px 11px;font-size:13px}
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.amen .ph{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line)}.amen small{display:block;text-align:center;font-weight:600;margin-top:4px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{background:none;border:0;padding:12px 4px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--navy);border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.tabs button.on{color:var(--lime);border-color:var(--lime)}}
+.banner{background:var(--cell);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}.banner b{display:block}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mode{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.mode.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.mode.on{background:var(--lime);color:#11297B;border-color:var(--lime)}}
+.dn{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.dn h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.today{background:var(--navy);color:#fff;font-size:11px;border-radius:999px;padding:3px 9px}
+.dn .row button,.dn input{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;height:36px;padding:0 12px}
+.grid{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);max-height:520px;overflow-y:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--cell);z-index:2;padding:10px 6px;text-align:center}th small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+th:first-child,td:first-child{text-align:left;padding-left:12px;width:38%}
+td{padding:5px;border-top:1px solid var(--line)}
+td.t{font-weight:600;font-size:12px;color:var(--mute)}
+tr.sec td{background:var(--cell);font-weight:700;padding:8px 12px;color:var(--text)}
+.c{width:100%;height:38px;border:0;border-radius:8px;background:var(--cell);font-size:12px;font-weight:700}
+.c.sel{background:var(--sel);color:#fff}@media(prefers-color-scheme:dark){.c.sel{color:#11297B}}
+.c.booked{background:var(--bk);cursor:not-allowed;color:var(--mute)}.c.pending{background:var(--pend);cursor:not-allowed}.c.blocked{background:var(--blk);color:#a33}
+.c.past{opacity:.4;cursor:not-allowed}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:12px;color:var(--mute)}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.btn{background:var(--lime);color:#11297B;border:0;border-radius:999px;padding:11px 22px;font-weight:800}.btn:disabled{opacity:.5}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}.btn.red{background:#e5484d;color:#fff}.btn.sm{padding:7px 14px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(5,10,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .card{max-width:420px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.modal label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+.modal input,.modal textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.sum{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.sum.t{font-size:20px;font-weight:800;border:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;font-size:14px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}footer a{color:inherit}
+.adm{max-width:900px;margin:0 auto;padding:20px 16px}
+.bk{padding:14px;margin-bottom:10px}.bk .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.st{font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase}
+.st.pending{background:var(--pend)}.st.approved{background:var(--ok)}.st.closed{background:var(--blk)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.stats .card{padding:12px}.stats b{font-size:24px;display:block}
+.admbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}.admbar a{color:var(--lime)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const peso=n=>"₱"+n.toLocaleString("en-PH");
+const hf=h=>{h=((h%24)+24)%24;return (h%12||12)+":00 "+(h>=12?"PM":"AM")};
+const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return x.toISOString().slice(0,10)};
+const addD=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const TODAY=iso(new Date());
+const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const RATE={only:300,plus:1000,promo:2500,night:8000};
+const SECS=[["Morning",0,12],["Afternoon",12,18],["Evening",18,24]];
+const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>';
+const SLIDES=["Court photo","Swimming pool photo","VIP karaoke room photo","Private villa photo"];
+const AMEN=["Pickleball","Swimming Pool","VIP Karaoke Room","Grilling","CR & Shower","Private Villa"];
+
+/* ---------- data store (shared db when available, local demo otherwise) ---------- */
+let slots={},bookings={},live=false,db=null,uid=null,isAdmin=false,adminChecked=false;
+const local={s:{},b:{}};
+const S={date:TODAY,mode:"hourly",type:null,sel:[],slide:0,tab:"book",filter:"pending",atab:"requests"};
+const sid=(d,h)=>d+"_"+h;
+async function putSlot(id,data){slots[id]=data;if(live)await db.collection("slots").doc(id).set(data)}
+async function delSlot(id){delete slots[id];if(live)await db.collection("slots").doc(id).delete()}
+async function putBooking(id,data){
+  bookings[id]=data;
+  if(!live)return;
+  const ref=db.collection("bookings").doc(uid);
+  try{await ref.update({[id]:data})}catch(e){await ref.set({[id]:data})}
+}
+function bstatus(b){
+  const ss=b.slotIds.map(k=>slots[k]);
+  if(!ss.length||ss.some(x=>!x))return"closed";
+  return ss.every(x=>x.status==="booked")?"approved":"pending";
+}
+
+/* ---------- status of one hour ---------- */
+function status(d,h){
+  const s=slots[sid(d,h)];
+  if(s)return s.status;
+  if(d<TODAY||(d===TODAY&&h<=new Date().getHours()-1+0&&h<new Date().getHours()))return"past";
+  return"free";
+}
+
+/* ---------- customer page ---------- */
+function total(){
+  if(!S.sel.length)return 0;
+  if(S.type==="promo")return RATE.promo;
+  if(S.type==="night")return RATE.night;
+  return RATE[S.type]*S.sel.length;
+}
+function label(){
+  const n=S.sel.length;
+  if(S.type==="promo")return"Pickleball + · 3-Hour Promo";
+  if(S.type==="night")return"Pickleball + · Overnight";
+  return(S.type==="plus"?"Pickleball + Inclusions":"Pickleball Only")+" · "+n+" hr"+(n>1?"s":"");
+}
+function timeText(){
+  if(S.type==="night")return"9:00 PM → 11:00 AM";
+  const hs=S.sel.map(x=>x.h).sort((a,b)=>a-b);
+  const runs=[];hs.forEach(h=>{const r=runs[runs.length-1];if(r&&r[1]===h)r[1]=h+1;else runs.push([h,h+1])});
+  return runs.map(r=>hf(r[0])+" – "+hf(r[1])).join(", ");
+}
+function gridHTML(admin){
+  const d=S.date,cols=admin?[["Status",""]]:S.mode==="hourly"?[["Pickleball Only","only"],["Pickleball +","plus"]]:[["Pickleball + Promo","plus"]];
+  let h='<table><thead><tr><th>Time</th>'+cols.map(c=>`<th>${c[0]}<small>${c[1]?peso(RATE[c[1]]||0)+"/hr":""}</small></th>`).join("")+'</tr></thead><tbody>';
+  SECS.forEach(([nm,a,b])=>{
+    h+=`<tr class="sec"><td colspan="${cols.length+1}">${nm}</td></tr>`;
+    for(let x=a;x<b;x++){
+      const st=status(d,x);
+      h+=`<tr><td class="t">${hf(x)} → ${hf(x+1)}</td>`;
+      cols.forEach(c=>{
+        const picked=S.sel.some(s=>s.d===d&&s.h===x)&&(admin||S.type===c[1]||S.type==="promo"||S.type==="night");
+        let cls="",txt="",dis="";
+        if(admin){
+          const sl=slots[sid(d,x)],bk=sl&&sl.bid&&bookings[sl.bid];
+          cls=st==="free"?"":st;txt=st==="free"?"Open":st==="blocked"?"Blocked":(bk?esc(bk.name):st);
+          if(st==="past")dis="disabled";
+          h+=`<td><button class="c ${cls}" data-a="${x}" ${dis}>${txt}</button></td>`;
+        }else{
+          cls=picked?"sel":st==="free"?"":st;
+          txt=picked?"Selected":st==="free"?peso(RATE[c[1]]):st==="past"?"—":st==="blocked"?"Unavailable":st==="pending"?"Pending":"Booked";
+          if(st!=="free"&&!picked)dis="disabled";
+          h+=`<td><button class="c ${cls}" data-h="${x}" data-t="${c[1]}" ${dis}>${txt}</button></td>`;
+        }
+      });
+      h+="</tr>";
+    }
+  });
+  return h+"</tbody></table>";
+}
+function legend(admin){
+  const L=[["var(--cell)","Available"],["var(--sel)","Selected"],["var(--pend)","Pending"],["var(--bk)","Booked"],["var(--blk)","Unavailable"]];
+  return'<div class="leg">'+L.filter(l=>!admin||l[1]!=="Selected").map(l=>`<span><i style="background:${l[0]};border:1px solid var(--line)"></i>${l[1]}</span>`).join("")+"</div>";
+}
+function dateNav(){
+  return`<div class="dn"><h2>📅 ${nice(S.date)}${S.date===TODAY?'<span class="today">Today</span>':""}</h2>
+  <div class="row"><button data-d="-1">‹</button><input type="date" id="dp" value="${S.date}" min="${TODAY}"><button data-d="1">›</button></div></div>`;
+}
+function modeBar(){
+  return`<div class="modes">${[["hourly","Hourly"],["promo","3-Hour Promo "+peso(2500)],["night","Overnight "+peso(8000)]].map(m=>`<button class="mode ${S.mode===m[0]?"on":""}" data-m="${m[0]}">${m[1]}</button>`).join("")}</div>`;
+}
+function nightHTML(){
+  const ok=[21,22,23].every(h=>status(S.date,h)==="free")&&[...Array(11).keys()].every(h=>status(addD(S.date,1),h)==="free");
+  return`<div class="card pad" style="text-align:center"><div style="font-size:40px">🌙</div><h3 style="margin:6px 0">Overnight Stay</h3>
+  <div style="font-size:28px;font-weight:800">${peso(8000)}</div>
+  <p class="addr">Check-in 9PM on ${nice(S.date)} · Check-out 11AM on ${nice(addD(S.date,1))}</p>
+  ${ok?`<button class="btn" id="pickNight">${S.type==="night"?"Selected ✓":"Select overnight"}</button>`:'<b style="color:#c33">Not available on this date</b>'}</div>`;
+}
+function bookPanel(){
+  const n=S.sel.length;
+  return`${modeBar()}${dateNav()}${S.mode==="night"?nightHTML():`<div class="grid" id="grid">${gridHTML(false)}</div>`}${legend(false)}
+  ${n?`<div class="bar"><div><b>${label()}</b><div style="font-size:13px;opacity:.85">${S.type==="night"?nice(S.date):nice(S.date)} · ${timeText()}</div></div><div style="text-align:right"><div style="font-size:20px;font-weight:800">${peso(total())}</div><button class="btn sm" id="go">Book now</button></div></div>`:""}`;
+}
+function infoPanel(){
+  return`<div class="card pad"><h3 style="margin-top:0">Rates</h3>
+  <div class="sum"><span>Pickleball Only</span><b>${peso(300)}/hr</b></div><div class="sum"><span>Pickleball + (pool, VIP karaoke, grilling, CR, shower, private villa)</span><b>${peso(1000)}/hr</b></div>
+  <div class="sum"><span>Promo package · 3 hours</span><b>${peso(2500)}</b></div><div class="sum"><span>Overnight · check-in 9PM to 11AM</span><b>${peso(8000)}</b></div></div>`;
+}
+function customer(){
+  const amen=AMEN.map(a=>`<div><div class="ph">${PH}</div><small>${a}</small></div>`).join("");
+  return`<div class="crumb">Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></div>
+  <div class="layout"><div class="left">
+    <div class="card"><div class="car"><div class="ph">${PH}${SLIDES[S.slide]} placeholder<br><small>Replace with your photo</small></div>
+      <span class="badge">⚡ Play • Relax • Celebrate</span><button class="arr" style="left:10px" data-s="-1">‹</button><button class="arr" style="right:10px" data-s="1">›</button><span class="cnt">${S.slide+1} / ${SLIDES.length}</span></div>
+      <div class="pad"><div class="ttl"><h1>Private San Roque Pickleball</h1><span class="pr">${peso(300)}<small>/hr</small></span></div>
+      <div class="addr">📍 [Add your address here]</div><div class="row"><button class="pill">♡ Like</button><button class="pill" id="share">Share</button><button class="pill">Support</button></div></div></div>
+    <div class="card pad about" style="margin-top:16px"><h3>About</h3><p>Your private place to play and celebrate! Enjoy a pickleball court with the option to add a swimming pool, VIP karaoke room, grilling area, CR, shower and a private villa.</p>
+      <div class="chips">${AMEN.map(a=>`<span class="chip">${a}</span>`).join("")}</div>
+      <h3 style="margin-top:18px">Amenities</h3><div class="amen">${amen}</div></div>
+  </div>
+  <div class="right"><div class="tabs"><button class="${S.tab==="book"?"on":""}" data-tab="book">Book</button><button class="${S.tab==="info"?"on":""}" data-tab="info">Rates</button></div>
+    <div class="banner"><b>✨ Promos available</b>3-hour promo for ${peso(2500)} and overnight stay for ${peso(8000)}.</div>
+    ${S.tab==="book"?bookPanel():infoPanel()}${live?"":'<p class="addr">Demo mode: bookings are not shared yet.</p>'}</div></div>
+  <footer>Your Private Place to Play and Celebrate! · <a href="#admin">Admin</a></footer>`;
+}
+
+/* ---------- admin page ---------- */
+function admin(){
+  const bar=`<div class="admbar"><b>Admin · Private San Roque Pickleball</b><a href="#">← Customer page</a></div>`;
+  if(!adminChecked)return bar+'<div class="adm">Checking access…</div>';
+  if(!isAdmin&&live)return bar+'<div class="adm card pad">This page is for the site owner. Open it while signed in as the owner or an editor.</div>';
+  const list=Object.entries(bookings).map(([id,b])=>({id,...b,status:bstatus(b)})).sort((a,b)=>b.created-a.created);
+  const cnt=s=>list.filter(b=>b.status===s).length;
+  const rev=list.filter(b=>b.status==="approved").reduce((a,b)=>a+b.total,0);
+  const shown=list.filter(b=>S.filter==="all"||b.status===S.filter);
+  const cards=shown.map(b=>`<div class="card bk"><div class="h"><b>${esc(b.name)} · ${esc(b.phone)}</b><span class="st ${b.status}">${b.status}</span></div>
+   <div style="margin:6px 0;font-size:14px">${esc(b.label)}<br>${nice(b.date)} · ${esc(b.time)} · <b>${peso(b.total)}</b>${b.notes?"<br><i>"+esc(b.notes)+"</i>":""}</div>
+   <div class="row">${b.status==="pending"?`<button class="btn sm" data-ap="${b.id}">Approve</button><button class="btn red sm" data-rj="${b.id}">Decline</button>`:""}${b.status==="approved"?`<button class="btn red sm" data-rj="${b.id}">Cancel booking</button>`:""}</div></div>`).join("")||'<p class="addr">No bookings here yet.</p>';
+  return bar+`<div class="adm"><div class="stats"><div class="card"><b>${cnt("pending")}</b>Pending</div><div class="card"><b>${cnt("approved")}</b>Approved</div><div class="card"><b>${peso(rev)}</b>Approved revenue</div></div>
+  <div class="tabs"><button class="${S.atab==="requests"?"on":""}" data-at="requests">Requests</button><button class="${S.atab==="sched"?"on":""}" data-at="sched">Schedule &amp; block times</button></div>
+  ${S.atab==="requests"?`<div class="modes">${["pending","approved","closed","all"].map(f=>`<button class="mode ${S.filter===f?"on":""}" data-f="${f}">${f}</button>`).join("")}</div>${cards}`
+  :`<p class="addr">Click an open hour to block it (maintenance, private use). Click a blocked hour to open it again.</p>${dateNav()}<div class="grid" id="grid">${gridHTML(true)}</div>${legend(true)}`}</div>`;
+}
+
+/* ---------- render + events ---------- */
+function render(){
+  const adm=location.hash==="#admin";
+  const y=window.scrollY;
+  $("#app").innerHTML=adm?admin():customer();
+  bind();window.scrollTo(0,y);
+}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function reset(){S.sel=[];S.type=null}
+function bind(){
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const n=addD(S.date,+b.dataset.d);if(n>=TODAY||location.hash==="#admin"){S.date=n;reset();render()}});
+  const dp=$("#dp");if(dp)dp.onchange=()=>{if(dp.value){S.date=dp.value;reset();render()}};
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.slide=(S.slide+ +b.dataset.s+SLIDES.length)%SLIDES.length;render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;reset();render()});
+  document.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{S.atab=b.dataset.at;render()});
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;render()});
+  const sh=$("#share");if(sh)sh.onclick=()=>{navigator.clipboard?.writeText(location.href.split("#")[0]);toast("Link copied")};
+  document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
+    const h=+b.dataset.h,t=b.dataset.t;
+    if(S.mode==="promo"){
+      const hs=[h,h+1,h+2];
+      if(h+2>23||!hs.every(x=>status(S.date,x)==="free"))return toast("Need 3 free hours in a row");
+      S.type="promo";S.sel=hs.map(x=>({d:S.date,h:x}));
+    }else{
+      if(S.type!==t){S.type=t;S.sel=[]}
+      const i=S.sel.findIndex(s=>s.h===h);
+      if(i>=0)S.sel.splice(i,1);else S.sel.push({d:S.date,h});
+      if(!S.sel.length)S.type=null;
+    }
+    render();
+  });
+  const pn=$("#pickNight");if(pn)pn.onclick=()=>{
+    const n=addD(S.date,1);S.type="night";
+    S.sel=[21,22,23].map(h=>({d:S.date,h})).concat([...Array(11).keys()].map(h=>({d:n,h})));render();
+  };
+  const go=$("#go");if(go)go.onclick=checkout;
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{
+    const x=+b.dataset.a,id=sid(S.date,x),s=slots[id];
+    if(!s)await putSlot(id,{date:S.date,hour:x,status:"blocked"});
+    else if(s.status==="blocked")await delSlot(id);
+    render();
+  });
+  document.querySelectorAll("[data-ap]").forEach(b=>b.onclick=()=>decide(b.dataset.ap,true));
+  document.querySelectorAll("[data-rj]").forEach(b=>b.onclick=()=>decide(b.dataset.rj,false));
+}
+async function decide(id,yes){
+  const b=bookings[id];if(!b)return;
+  try{
+    for(const k of b.slotIds){
+      if(yes)await putSlot(k,{...slots[k],date:k.split("_")[0],hour:+k.split("_")[1],status:"booked",bid:id});
+      else await delSlot(k);
+    }
+  }catch(e){toast("Could not save: "+(e.message||e.code))}
+  render();
+}
+function checkout(){
+  const m=$("#modal");
+  m.innerHTML=`<div class="modal"><div class="card"><h2 style="margin:0 0 10px">Confirm booking</h2>
+   <div class="sum"><span>Package</span><b>${label()}</b></div><div class="sum"><span>Date</span><b>${nice(S.date)}</b></div><div class="sum"><span>Time</span><b>${timeText()}</b></div><div class="sum t"><span>Total</span><span>${peso(total())}</span></div>
+   <label>Full name</label><input id="nm" autocomplete="name"><label>Mobile number</label><input id="ph" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel"><label>Notes (optional)</label><textarea id="nt" rows="2" placeholder="Guests, celebration, etc."></textarea>
+   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn alt" id="x">Cancel</button><button class="btn" id="ok">Send request</button></div></div></div>`;
+  $("#x").onclick=()=>m.innerHTML="";
+  $("#ok").onclick=async()=>{
+    const name=$("#nm").value.trim(),phone=$("#ph").value.trim();
+    if(name.length<2||phone.replace(/\D/g,"").length<10)return toast("Enter your name and a valid mobile number");
+    const ids=S.sel.map(s=>sid(s.d,s.h));
+    if(ids.some(k=>slots[k]))return toast("Sorry, someone just took that slot"),m.innerHTML="",render();
+    const id="b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    const bk={name,phone,notes:$("#nt").value.trim(),label:label(),date:S.date,time:timeText(),total:total(),slotIds:ids,created:Date.now()};
+    $("#ok").disabled=true;
+    try{
+      await putBooking(id,bk);
+      for(const k of ids)await putSlot(k,{date:k.split("_")[0],hour:+k.split("_")[1],status:"pending",bid:id});
+      m.innerHTML=`<div class="modal"><div class="card" style="text-align:center"><div style="font-size:46px">🎉</div><h2>Request received!</h2><p class="addr">Reference <b>${id.slice(-6).toUpperCase()}</b><br>${label()} on ${nice(bk.date)}, ${esc(bk.time)}. Total ${peso(bk.total)}.<br>The host will contact you at ${esc(phone)} to confirm and arrange payment.</p><button class="btn" id="d">Done</button></div></div>`;
+      $("#d").onclick=()=>{m.innerHTML="";reset();render()};
+      render();
+    }catch(e){$("#ok").disabled=false;toast("Could not send. Please try again.")}
+  };
+}
+
+/* ---------- boot ---------- */
+window.addEventListener("hashchange",render);
+render();
+(async()=>{
+  try{
+    const user=await claude.use("user");isAdmin=user?await user.canEdit():false;
+    db=await claude.use("db");if(db&&user)uid=await user.id();
+    if(db&&uid){
+      live=true;
+      db.collection("slots").onSnapshot(s=>{slots={};s.docs.forEach(d=>slots[d.id]=d.data());render()},()=>{});
+      if(isAdmin)db.collection("bookings").onSnapshot(s=>{bookings={};s.docs.forEach(d=>{const o=d.data();Object.keys(o).forEach(k=>{if(o[k]&&o[k].slotIds)bookings[k]=o[k]})});render()},()=>{});
+    }
+  }catch(e){}
+  adminChecked=true;render();
+})();
+</script>
+</body>
+</html>
