@@ -13,8 +13,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 button{font:inherit;color:inherit;cursor:pointer}
-.crumb{padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.crumb b{color:var(--text)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;max-width:1200px;margin:0 auto;padding:24px 16px}
+.crumb{padding:12px clamp(14px,2.2vw,34px);background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:14px}.crumb b{color:var(--text)}.admin-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;white-space:nowrap}.admin-link:hover{filter:brightness(1.12)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2vw,28px);width:100%;max-width:none;margin:0;padding:24px clamp(14px,2.2vw,34px)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}.right{order:-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
 .ph{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(120,130,180,.08) 10px 20px),var(--cell);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:13px;text-align:center}
@@ -100,7 +100,7 @@ const SLIDES=["Court photo","Swimming pool photo","VIP karaoke room photo","Priv
 const AMEN=["Pickleball","Swimming Pool","VIP Karaoke Room","Grilling","CR & Shower","Private Villa"];
 
 /* ---------- Supabase (paste your values from Project Settings > API) ---------- */
-const SB_URL="YOUR_SUPABASE_URL",SB_KEY="YOUR_SUPABASE_ANON_KEY";
+const SB_URL="https://kvswvfzjwgnxgljgrmvl.supabase.co",SB_KEY="sb_publishable_PgOtvd_mYVN0Sz_zhHld7A_Wf1-x4fd";
 let slots={},live=false,sb=null;
 try{if(!SB_URL.startsWith("YOUR")){sb=supabase.createClient(SB_URL,SB_KEY);live=true}}catch(e){}
 const S={date:TODAY,mode:"hourly",type:null,sel:[],slide:0,tab:"book",court:1};
@@ -201,7 +201,7 @@ function infoPanel(){
 }
 function customer(){
   const amen=AMEN.map(a=>`<div><div class="ph">${PH}</div><small>${a}</small></div>`).join("");
-  return`<div class="crumb">Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></div>
+  return`<div class="crumb"><span>Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></span><a class="admin-link" href="admin.html">Admin Login</a></div>
   <div class="layout"><div class="left">
     <div class="card"><div class="car"><div class="ph">${PH}${SLIDES[S.slide]} placeholder<br><small>Replace with your photo</small></div>
       <span class="badge">⚡ Play • Relax • Celebrate</span><button class="arr" style="left:10px" data-s="-1">‹</button><button class="arr" style="right:10px" data-s="1">›</button><span class="cnt">${S.slide+1} / ${SLIDES.length}</span></div>
@@ -214,7 +214,7 @@ function customer(){
   <div class="right"><div class="tabs"><button class="${S.tab==="book"?"on":""}" data-tab="book">Book</button><button class="${S.tab==="info"?"on":""}" data-tab="info">Rates</button></div>
     <div class="banner"><b>✨ Promos available</b>3-hour promo for ${peso(2500)} and overnight stay for ${peso(8000)}.</div>
     ${S.tab==="book"?bookPanel():infoPanel()}${live?"":'<p class="addr">Demo mode: bookings are not shared yet.</p>'}</div></div>
-  <footer>Your Private Place to Play and Celebrate! · <a href="admin.html">Admin</a></footer>`;
+  <footer>Your Private Place to Play and Celebrate!</footer>`;
 }
 
 /* ---------- render + events ---------- */
