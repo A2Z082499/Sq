@@ -35,7 +35,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .about h3{margin:0 0 8px;font-size:15px}.about p{margin:0 0 10px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--cell);border-radius:999px;padding:4px 11px;font-size:13px}
 .amen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.amen .ph{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line)}.amen small{display:block;text-align:center;font-weight:600;margin-top:4px}
+.amen .ph{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line);position:relative}.amen small{display:block;text-align:center;font-weight:600;margin-top:4px}
+.realimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amen .realimg{border-radius:10px}
+.logo{height:28px;width:28px;border-radius:7px;object-fit:cover;margin-right:2px;vertical-align:-7px}
 .tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .tabs button{background:none;border:0;padding:12px 4px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--navy);border-color:var(--navy)}
@@ -98,6 +101,10 @@ const SECS=[["Morning",0,12],["Afternoon",12,18],["Evening",18,24]];
 const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>';
 const SLIDES=["Court photo","Swimming pool photo","VIP karaoke room photo","Private villa photo"];
 const AMEN=["Pickleball","Swimming Pool","VIP Karaoke Room","Grilling","CR & Shower","Private Villa"];
+/* Put these image files in the same folder as this HTML file, using these exact names. */
+const SLIDE_IMG=["photos/court.jpg","photos/pool.jpg","photos/karaoke.jpg","photos/villa.jpg"];
+const AMEN_IMG=["photos/amen-pickleball.jpg","photos/amen-pool.jpg","photos/amen-karaoke.jpg","photos/amen-grilling.jpg","photos/amen-cr.jpg","photos/amen-villa.jpg"];
+const LOGO_IMG="photos/logo.png";
 
 /* ---------- Supabase (paste your values from Project Settings > API) ---------- */
 const SB_URL="https://kvswvfzjwgnxgljgrmvl.supabase.co",SB_KEY="sb_publishable_PgOtvd_mYVN0Sz_zhHld7A_Wf1-x4fd";
@@ -207,10 +214,10 @@ function infoPanel(){
   <div class="sum"><span>Promo package · 3 hours</span><b>${peso(2500)}</b></div><div class="sum"><span>Overnight · check-in 9PM to 11AM</span><b>${peso(8000)}</b></div></div>`;
 }
 function customer(){
-  const amen=AMEN.map(a=>`<div><div class="ph">${PH}</div><small>${a}</small></div>`).join("");
-  return`<div class="crumb"><span>Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></span></div>
+  const amen=AMEN.map((a,i)=>`<div><div class="ph">${PH}<img class="realimg" src="${AMEN_IMG[i]}" alt="${a}" onerror="this.remove()"></div><small>${a}</small></div>`).join("");
+  return`<div class="crumb"><img class="logo" src="${LOGO_IMG}" alt="" onerror="this.remove()"><span>Courts &nbsp;›&nbsp; <b>Private San Roque Pickleball</b></span></div>
   <div class="layout"><div class="left">
-    <div class="card"><div class="car"><div class="ph">${PH}${SLIDES[S.slide]} placeholder<br><small>Replace with your photo</small></div>
+    <div class="card"><div class="car"><div class="ph">${PH}${SLIDES[S.slide]} placeholder<br><small>Replace with your photo</small></div><img class="realimg" src="${SLIDE_IMG[S.slide]}" alt="${SLIDES[S.slide]}" onerror="this.remove()">
       <span class="badge">⚡ Play • Relax • Celebrate</span><button class="arr" style="left:10px" data-s="-1">‹</button><button class="arr" style="right:10px" data-s="1">›</button><span class="cnt">${S.slide+1} / ${SLIDES.length}</span></div>
       <div class="pad"><div class="ttl"><h1>Private San Roque Pickleball</h1><span class="pr">${peso(300)}<small>/hr</small></span></div>
       <div class="addr">📍 [Add your address here]</div><div class="row"><button class="pill">♡ Like</button><button class="pill" id="share">Share</button><button class="pill">Support</button></div></div></div>
